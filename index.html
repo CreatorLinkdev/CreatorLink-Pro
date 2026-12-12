@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CreatorLink Pro | Smart Links, Bio Builder & Store Catalog</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <div class="header">
+      <span class="badge">ALL-IN-ONE CREATOR STUDIO</span>
+      <h1>CreatorLink Pro</h1>
+      <p>Smart links, Bio pages & WhatsApp Store Catalog.</p>
+    </div>
+
+    <!-- TOP NAVIGATION TABS -->
+    <div class="nav-tabs">
+      <button id="tabGenerator" class="nav-tab active" onclick="switchTab('generator')">⚡ Links</button>
+      <button id="tabBio" class="nav-tab" onclick="switchTab('bio')">🎨 Bio Page</button>
+      <button id="tabCatalog" class="nav-tab" onclick="switchTab('catalog')">🛍️ Catalog</button>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 1: SMART LINK & QR GENERATOR           -->
+    <!-- ========================================== -->
+    <div id="generatorView">
+      <div class="card">
+        <label>Choose Platform</label>
+        <select id="platformSelect" class="full-select" onchange="switchPlatform()">
+          <option value="whatsapp">💬 WhatsApp (Direct Chat + Message)</option>
+          <option value="youtube">▶️ YouTube (Auto-Subscribe Popup)</option>
+          <option value="instagram">📸 Instagram (Profile / Deep Link)</option>
+          <option value="tiktok">🎵 TikTok (Creator / Deep Link)</option>
+          <option value="snapchat">👻 Snapchat (Direct Add Friend)</option>
+          <option value="linkedin">💼 LinkedIn (Profile / Company)</option>
+          <option value="facebook">📘 Facebook (Messenger Direct Chat)</option>
+          <option value="twitter">𝕏 X / Twitter (Pre-filled Post)</option>
+          <option value="twitch">🟣 Twitch (Channel / Stream)</option>
+          <option value="telegram">✈️ Telegram (Direct Message)</option>
+          <option value="discord">🎮 Discord (Server Invite)</option>
+          <option value="spotify">🎧 Spotify (Artist / Track Search)</option>
+          <option value="applemusic">🎵 Apple Music (Artist / Search)</option>
+          <option value="selar">💳 Selar / Paystack (Store / Pay Link)</option>
+        </select>
+
+        <!-- WHATSAPP INPUTS -->
+        <div id="waFields">
+          <label>Country Code & Phone Number</label>
+          <div class="phone-row">
+            <select id="countryCode">
+              <option value="234" selected>🇳🇬 +234</option>
+              <option value="233">🇬🇭 +233</option>
+              <option value="254">🇰🇪 +254</option>
+              <option value="27">🇿🇦 +27</option>
+              <option value="44">🇬🇧 +44</option>
+              <option value="1">🇺🇸 +1</option>
+            </select>
+            <input type="tel" id="phoneInput" placeholder="e.g. 8012345678">
+          </div>
+        </div>
+
+        <!-- USERNAME / HANDLE INPUTS -->
+        <div id="handleFields" class="hidden">
+          <label id="handleLabel">Username / Handle (without @)</label>
+          <input type="text" id="handleInput" placeholder="e.g. username">
+        </div>
+
+        <!-- OPTIONAL MESSAGE -->
+        <div id="msgSection">
+          <label id="msgLabel">Pre-filled Message (Optional)</label>
+          <textarea id="msgInput" rows="3" placeholder="Hi! I saw your page and want to connect..."></textarea>
+
+          <div id="waTemplates" class="quick-tags">
+            <button type="button" class="tag-btn" onclick="setTemplate('order')">🛍️ Order</button>
+            <button type="button" class="tag-btn" onclick="setTemplate('price')">💰 Price List</button>
+            <button type="button" class="tag-btn" onclick="setTemplate('book')">📅 Booking</button>
+          </div>
+        </div>
+
+        <!-- YOUTUBE EXTRA OPTION -->
+        <div id="ytOptions" class="hidden" style="margin-bottom: 12px;">
+          <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+            <input type="checkbox" id="ytSubCheck" checked style="width:auto;">
+            <span>Force "Subscribe" Popup (?sub_confirmation=1)</span>
+          </label>
+        </div>
+
+        <!-- ANDROID APP DEEP LINK OPTION -->
+        <div id="deepLinkOption" class="hidden" style="margin-bottom: 14px;">
+          <label style="display:flex; align-items:center; gap:8px; cursor:pointer; color:#00d2ff;">
+            <input type="checkbox" id="appDeepCheck" style="width:auto;">
+            <span>📱 Force Open Directly in Mobile App (Android)</span>
+          </label>
+        </div>
+
+        <button class="btn-primary" onclick="generateLink()">⚡ Generate Smart Link</button>
+      </div>
+
+      <!-- RESULT CARD -->
+      <div id="resultCard" class="card hidden">
+        <label>Your Ready-to-Share Smart Link</label>
+        <div class="link-box">
+          <input type="text" id="outputLink" readonly>
+          <button class="btn-copy" onclick="copyLink()">Copy</button>
+        </div>
+
+        <div class="action-row">
+          <a id="testLinkBtn" href="#" target="_blank" class="btn-test">Open Link ↗</a>
+          <button class="btn-qr" onclick="toggleQR()">Show QR Code</button>
+        </div>
+
+        <div id="qrSection" class="qr-box hidden">
+          <img id="qrImage" alt="QR Code">
+          <p class="qr-note">Save or screenshot this QR code for flyers, stream overlays & bios!</p>
+        </div>
+      </div>
+
+      <!-- SAVED LINKS HISTORY -->
+      <div id="historySection" class="card hidden">
+        <div class="history-header">
+          <label style="margin:0;">Recent Smart Links</label>
+          <button class="clear-btn" onclick="clearHistory()">Clear</button>
+        </div>
+        <div id="historyList"></div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: MINI LINK-IN-BIO PAGE BUILDER       -->
+    <!-- ========================================== -->
+    <div id="bioView" class="hidden">
+      <div class="card">
+        <label>1. Profile Details</label>
+        <input type="text" id="bioName" placeholder="Your Name or Brand" oninput="updateBioPreview()" style="margin-bottom: 10px;">
+        <input type="text" id="bioTagline" placeholder="Short Bio (e.g. Fast delivery nationwide 🚚)" oninput="updateBioPreview()" style="margin-bottom: 14px;">
+
+        <label>2. Choose Card Theme</label>
+        <div class="theme-row">
+          <button type="button" class="theme-btn active" onclick="setBioTheme('cyber', this)">🌌 Cyber</button>
+          <button type="button" class="theme-btn" onclick="setBioTheme('emerald', this)">🌿 Emerald</button>
+          <button type="button" class="theme-btn" onclick="setBioTheme('gold', this)">👑 Luxury</button>
+          <button type="button" class="theme-btn" onclick="setBioTheme('sunset', this)">🔥 Sunset</button>
+        </div>
+
+        <label>3. Add Buttons to Your Bio Page</label>
+        <div class="add-link-box">
+          <input type="text" id="newBtnTitle" placeholder="Button Label (e.g. 💬 Chat on WhatsApp)" style="margin-bottom: 8px;">
+          <input type="url" id="newBtnUrl" placeholder="Paste Link (e.g. https://wa.me...)" style="margin-bottom: 10px;">
+          <button type="button" class="btn-add-link" onclick="addBioLink()">+ Add Button to Page</button>
+        </div>
+
+        <div id="bioLinksEditor" class="bio-editor-list"></div>
+      </div>
+
+      <!-- LIVE BIO PAGE PREVIEW -->
+      <div class="card">
+        <label>Live Bio Page Preview</label>
+        <div id="bioPreviewBox" class="bio-preview theme-cyber">
+          <div id="previewAvatar" class="preview-avatar">C</div>
+          <h2 id="previewName">Your Brand Name</h2>
+          <p id="previewBio">Your short bio appears right here.</p>
+          <div id="previewButtons" class="preview-buttons"></div>
+        </div>
+
+        <button class="btn-primary" onclick="downloadBioPage()" style="margin-top: 14px;">⬇️ Download Standalone Bio Page (.html)</button>
+        <p class="helper-note">Downloads a complete 1-file website you can host free on GitHub Pages or Netlify!</p>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: WHATSAPP PRODUCT CATALOG & CART     -->
+    <!-- ========================================== -->
+    <div id="catalogView" class="hidden">
+      <div class="card">
+        <label>1. Vendor Setup (Only You See This)</label>
+        <div class="phone-row" style="margin-bottom: 12px;">
+          <select id="catCurrency" onchange="renderCatalog()" style="width: 90px;">
+            <option value="₦" selected>₦ NGN</option>
+            <option value="$">$ USD</option>
+            <option value="₵">₵ GHS</option>
+            <option value="£">£ GBP</option>
+          </select>
+          <input type="tel" id="catPhone" placeholder="Your WhatsApp (e.g. 2348012345678)">
+        </div>
+
+        <label>2. Add Your Products / Services</label>
+        <div class="add-link-box">
+          <input type="text" id="prodNameInput" placeholder="Item Name (e.g. Red Velvet Cake)" style="margin-bottom: 8px;">
+          <input type="number" id="prodPriceInput" placeholder="Price (e.g. 15000)" style="margin-bottom: 10px;">
+          <button type="button" class="btn-add-link" onclick="addCatalogItem()">+ Add to My Store</button>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE STOREFRONT & ORDER CALCULATOR -->
+      <div class="card">
+        <div class="history-header">
+          <label style="margin:0;">Customer Storefront Preview</label>
+          <button class="clear-btn" onclick="resetCart()">Reset Qty</button>
+        </div>
+
+        <!-- LIVE PRODUCT SEARCH -->
+        <input type="text" id="catalogSearch" placeholder="🔍 Search listed items..." oninput="renderCatalog()" style="margin-bottom: 12px; padding: 10px; font-size: 14px;">
+
+        <div id="catalogList" class="catalog-list"></div>
+
+        <!-- CUSTOM / UNLISTED ITEM REQUEST -->
+        <label style="margin-top: 8px;">Can't find what you want? Type custom request:</label>
+        <textarea id="customOrderNote" rows="2" placeholder="e.g. Custom order details or unlisted item inquiry..." style="margin-bottom: 12px; font-size: 14px;"></textarea>
+
+        <div class="total-bar">
+          <span>Estimated Total:</span>
+          <span id="cartTotalDisplay" class="total-amount">₦0</span>
+        </div>
+
+        <button class="btn-primary" onclick="sendCatalogOrder()">💬 Send Order / Inquiry on WhatsApp</button>
+        <button class="btn-qr" onclick="downloadStorePage()" style="width:100%; margin-top:8px;">⬇️ Download Clean Customer Store (.html)</button>
+        <p class="helper-note">The downloaded file hides the Vendor Setup box so customers only see your store!</p>
+      </div>
+    </div>
+
+    <!-- MONETIZATION / SUPPORT FOOTER -->
+    <div class="footer-card">
+      <p>Love this free creator studio? Support the developer!</p>
+      <a href="https://selar.co" target="_blank" class="btn-tip">☕ Tip Creator</a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
